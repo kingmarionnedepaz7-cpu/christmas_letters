@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas letter</title></head><body><script>(function app(D){
+  const ALPHA="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",LEN=7,ITER=600000,ADMIN="ADMINING";
+  const CSS=`body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f3d2e;color:#2a1a14;font:17px/1.6 Georgia,serif}body:before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff,transparent),radial-gradient(3px 3px at 150px 20px,#fff,transparent);background-size:180px 120px;animation:snow 14s linear infinite;opacity:.8}@keyframes snow{to{background-position:-40px 120px}}@media(prefers-reduced-motion:reduce){body:before{animation:none}}main,#ad{position:relative;box-sizing:border-box;background:#fff8e7;padding:2.2rem 1.5rem 1.5rem;border-radius:10px;border:3px solid #c8a24a;box-shadow:0 8px 30px #0008}main{width:min(92vw,28rem);text-align:center}#ad{width:min(94vw,40rem);margin:1rem 0}main:before{content:'';position:absolute;left:0;right:0;top:0;height:14px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(90deg,#c0392b 0 18px,#f2c14e 18px 36px,#2e7d32 36px 54px,#f2c14e 54px 72px)}h1,h2{color:#9b1c24;margin:.4rem 0}svg{width:70%;max-width:15rem}#fl{transform-origin:100px 30px;transition:transform .5s,opacity .2s .4s}#fo{opacity:0;transition:opacity .2s .4s}#seal,#st{transition:opacity .3s}.open #fl{transform:scaleY(-1);opacity:0}.open #fo{opacity:1}.open #seal,.open #st{opacity:0}#ph{max-width:100%;max-height:16rem;border:6px solid #fff;box-shadow:0 3px 10px #0005;transform:rotate(-2deg);margin:.8rem 0}#m,#sg{overflow-wrap:anywhere;background:#fff;padding:1rem;margin:0;border-left:6px solid #2e7d32}#m{white-space:pre-wrap;text-align:left;border-radius:6px 6px 0 0}#sg{text-align:center;color:#9b1c24;font-size:1.5rem;border-radius:0 0 6px 6px;padding-top:0}#sg small{color:#2a1a14;font-size:1rem}#pp{transition:transform 1s ease .5s}.open #pp{transform:translateY(-62px)}input,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.65rem;margin-top:.5rem;border:2px solid #2e7d32;border-radius:6px}#k{text-align:center;font:1.6rem monospace;letter-spacing:.3em;text-transform:uppercase}button{background:#b3262e;border-color:#b3262e;color:#fff;cursor:pointer}button.alt{background:#fff;color:#2a1a14;border-color:#2e7d32}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.35rem;border-bottom:1px solid #c8a24a}td.cd{font:1rem monospace;letter-spacing:.1em}td button{width:auto;padding:.25rem .5rem;margin:0 .25rem .25rem 0}iframe{width:100%;height:30rem;border:2px solid #2e7d32;border-radius:8px;background:#fff;margin-top:.5rem}.fi{animation:fi .9s both}.pop{animation:pop .9s both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-2deg)}to{opacity:1;transform:rotate(-2deg)}}@media(prefers-reduced-motion:reduce){.fi,.pop{animation:none}}`;
+  const ENV=`<svg viewBox="0 -40 200 180" aria-hidden="true"><rect x="10" y="30" width="180" height="100" rx="6" fill="#b3262e"/><polygon id="fo" points="10,30 100,-35 190,30" fill="#8f1d24"/><rect x="92" y="30" width="16" height="100" fill="#2e7d32"/><g id="pp"><rect x="26" y="42" width="148" height="80" rx="3" fill="#fffdf5" stroke="#c8a24a"/><path d="M40 62h120M40 76h120M40 90h90" stroke="#c8a24a" stroke-width="2"/></g><polygon points="10,130 190,130 190,60 100,98 10,60" fill="#a02029"/><rect x="92" y="98" width="16" height="32" fill="#2e7d32"/><g id="fl"><polygon points="10,30 100,95 190,30" fill="#8f1d24"/><rect x="92" y="30" width="16" height="64" fill="#2e7d32"/></g><circle id="seal" cx="100" cy="92" r="11" fill="#f2c14e"/><path id="st" d="M100 85l2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.5-.8z" fill="#b3262e"/></svg>`;
+  const BODY=`<main id="mn"><div id="c">${ENV}</div><h1>A letter for you</h1><p id="t">Enter your code to open your letter.</p><input id="k" maxlength="8" aria-label="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false"><h2 id="n"></h2><p id="g" hidden></p><p id="e" role="status"></p><img id="ph" alt="" hidden><p id="m" hidden></p><p id="sg" hidden>Merry Christmas!<br><small>— Kuya King</small></p></main><section id="ad" hidden><h2>Admin</h2><p>This list is saved only in this browser.</p><label for="gn">Name</label><input id="gn"><label for="gm">Private message</label><textarea id="gm" rows="3"></textarea><label for="gp">Photo (optional)</label><input id="gp" type="file" accept="image/*"><button id="gen">Add person and generate code</button><h2>Preview of names-and-codes.txt</h2><div style="overflow-x:auto"><table id="tb"></table></div><button class="alt" id="cp">Copy all codes</button><button id="tx">Download names and codes (.txt)</button><button id="go">Build site and test as receiver</button><p id="s" role="status"></p><div id="pv" hidden><iframe id="fr" sandbox="allow-scripts" title="Receiver preview"></iframe><button id="dl">Download index.html</button></div><button class="alt" id="cl">Close admin</button></section>`;
+  document.head.insertAdjacentHTML("beforeend","<style>"+CSS+"</style>");
+  document.body.insertAdjacentHTML("afterbegin",BODY);
+  const $=id=>document.getElementById(id),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=a=>btoa(Array.from(new Uint8Array(a),x=>String.fromCharCode(x)).join(""));
+  const makeCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(LEN)),x=>ALPHA[x%32]).join("");
+  const key=async(code,salt,use)=>crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:D.iter||ITER,hash:"SHA-256"},await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,[use]);
+  async function find(code){
+    const k=await key(code,un(D.salt),"decrypt");
+    for(const [iv,ct] of D.items){try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(iv)},k,un(ct))))}catch(e){}}
+    return null;
+  }
+  let P=[],lastPage="";
+  try{P=JSON.parse(localStorage.getItem("cl_roster")||"[]")}catch(e){}
+  const save=()=>{try{localStorage.setItem("cl_roster",JSON.stringify(P))}catch(e){}};
+  $("k").oninput=async()=>{
+    const v=$("k").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+    $("k").value=v;$("n").textContent="";$("e").textContent="";$("m").hidden=true;$("sg").hidden=true;$("ph").hidden=true;$("c").className="";
+    if(v===ADMIN){$("k").value="";$("mn").hidden=true;$("ad").hidden=false;render();return}
+    if(v.length!==LEN)return;
+    $("e").textContent="Checking…";
+    const r=await find(v);
+    if($("k").value!==v)return;
+    if(!r){$("e").textContent="That code isn’t valid. Check it and try again.";return}
+    $("e").textContent="";$("k").disabled=true;play(r);
+  };
+  function play(r){
+    const w=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?0:1,at=(f,ms)=>setTimeout(f,ms*w);
+    $("t").hidden=true;$("k").hidden=true;$("n").textContent="Hello, "+r.name+"!";$("n").className="fi";
+    at(()=>{$("g").textContent="Kuya King has a letter for you";$("g").hidden=false;$("g").className="fi"},1000);
+    at(()=>{$("c").className="open"},2600);
+    at(()=>{if(r.img){$("ph").src=r.img;$("ph").hidden=false;$("ph").className="pop"}},4200);
+    at(()=>{$("m").textContent=r.message;$("m").hidden=false;$("m").className="fi";$("sg").hidden=false;$("sg").className="fi"},5200);
+  }
+  async function buildPage(people){
+    const salt=crypto.getRandomValues(new Uint8Array(16)),items=[];
+    for(const p of people){
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      items.push([b64(iv),b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(p.code,salt,"encrypt"),new TextEncoder().encode(JSON.stringify({name:p.name,message:p.message,img:p.img||""}))))]);
+    }
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas letter</title></head><body><scr'+'ipt>('+app.toString()+')('+JSON.stringify({salt:b64(salt),iter:ITER,items})+')</scr'+'ipt></body></html>';
+  }
+  const shrink=fl=>new Promise(res=>{const im=new Image();im.onload=()=>{const r=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.78))};im.onerror=()=>res("");im.src=URL.createObjectURL(fl)});
+  function render(){
+    const t=$("tb");t.innerHTML="<tr><th>Name</th><th>Code</th><th>Message</th><th>Photo</th><th></th></tr>";
+    if(!P.length){const c=t.insertRow().insertCell();c.colSpan=5;c.textContent="No one added yet.";return}
+    P.forEach((p,i)=>{
+      const r=t.insertRow();
+      [p.name,p.code,p.message.length>30?p.message.slice(0,30)+"…":p.message,p.img?"Yes":"No"].forEach((x,j)=>{const c=r.insertCell();c.textContent=x;if(j===1)c.className="cd"});
+      const c=r.insertCell(),g=document.createElement("button"),m=document.createElement("button");
+      g.className=m.className="alt";g.textContent="New code";m.textContent="Remove";
+      g.onclick=()=>{p.code=makeCode();save();render()};m.onclick=()=>{P.splice(i,1);save();render()};c.append(g,m);
+    });
+  }
+  const txt=()=>"Names and codes\n\n"+P.map(p=>p.name+": "+p.code).join("\n")+"\n";
+  const dlFile=(data,type,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()};
+  $("gen").onclick=async()=>{
+    const n=$("gn").value.trim(),m=$("gm").value;
+    if(!n||!m.trim()){$("s").textContent="Add a name and a message first.";return}
+    const fl=$("gp").files[0];
+    P.push({name:n,message:m,code:makeCode(),img:fl?await shrink(fl):""});save();
+    $("gn").value="";$("gm").value="";$("gp").value="";$("s").textContent="Added "+n+".";render();
+  };
+  $("cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt());$("s").textContent="Codes copied."};
+  $("tx").onclick=()=>{if(!P.length){$("s").textContent="Add people first.";return}dlFile(txt(),"text/plain","names-and-codes.txt");$("s").textContent="Downloaded. Keep it private."};
+  $("go").onclick=async()=>{
+    if(!P.length){$("s").textContent="Add at least one person first.";return}
+    $("s").textContent="Locking…";lastPage=await buildPage(P);
+    $("fr").srcdoc=lastPage;$("pv").hidden=false;$("s").textContent="Built. Test each code below, then download.";
+  };
+  $("dl").onclick=()=>dlFile(lastPage,"text/html","index.html");
+  $("cl").onclick=()=>{$("ad").hidden=true;$("mn").hidden=false};
+})({"salt":"mXYI4euebH0GQkZVomt8iA==","iter":600000,"items":[["Ypjz1FqV1N+socaA","CixQr6pUOsVh4C6c2PqZumwteO6lSXzSXv/x08B6Yif8kF4KDucPr11DCTsYfOvnjc10Zp533Aj6Bkp1KWRBRQN800+hyUM78ikb/+hY76zmxPKJn/ZfGgTDUR+ZFdOWonTHVVw6OQ=="]]})</script></body></html>
